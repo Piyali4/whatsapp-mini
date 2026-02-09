@@ -1,0 +1,388 @@
+const mongoose = require('mongoose');
+const Chat = require('./models/chats.js');
+const MONGO_URI = 'mongodb+srv://slogicmongo:CCkvI5k4yvX4leQ3@slogic.gcfa8dh.mongodb.net/whatsappmini';
+
+mongoose.connect(MONGO_URI)
+  .then(() => {
+    console.log('Connected to MongoDB');
+  })
+  .catch((err) => {
+    console.log('Error connecting to MongoDB', err);
+  });
+  
+let allChats = [
+  {
+    message: 'Hey! How are you doing?',
+    sender: 'John',
+    receiver: 'Jane',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'I am doing great! Thanks for asking 😊',
+    sender: 'Jane',
+    receiver: 'John',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Are we still meeting for coffee tomorrow?',
+    sender: 'Alice',
+    receiver: 'Bob',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Yes, absolutely! 3 PM at the usual place?',
+    sender: 'Bob',
+    receiver: 'Alice',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Did you finish the project report?',
+    sender: 'Mike',
+    receiver: 'Sarah',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Almost done! Will send it by evening.',
+    sender: 'Sarah',
+    receiver: 'Mike',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Happy Birthday! 🎉🎂',
+    sender: 'Emma',
+    receiver: 'David',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Thank you so much! That means a lot!',
+    sender: 'David',
+    receiver: 'Emma',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Can you help me with the math homework?',
+    sender: 'Tom',
+    receiver: 'Lisa',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Sure! Which chapter are you stuck on?',
+    sender: 'Lisa',
+    receiver: 'Tom',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'The meeting has been rescheduled to 2 PM',
+    sender: 'Manager',
+    receiver: 'Team',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Got it, thanks for the update!',
+    sender: 'Team',
+    receiver: 'Manager',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Would you like to grab lunch today?',
+    sender: 'Chris',
+    receiver: 'Alex',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Sorry, I have a dentist appointment.',
+    sender: 'Alex',
+    receiver: 'Chris',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'The concert tickets are selling out fast!',
+    sender: 'Nina',
+    receiver: 'Kevin',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Just bought mine! Did you get yours?',
+    sender: 'Kevin',
+    receiver: 'Nina',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Hey! Did you watch the game last night?',
+    sender: 'Ryan',
+    receiver: 'Jake',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Yes! What an incredible comeback in the final quarter!',
+    sender: 'Jake',
+    receiver: 'Ryan',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Good morning! How was your weekend?',
+    sender: 'Sophie',
+    receiver: 'Maya',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'It was amazing! Went hiking in the mountains 🏔️',
+    sender: 'Maya',
+    receiver: 'Sophie',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Can you send me the presentation slides?',
+    sender: 'James',
+    receiver: 'Rachel',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Sure, sending them via email right now!',
+    sender: 'Rachel',
+    receiver: 'James',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'What time is your flight tomorrow?',
+    sender: 'Laura',
+    receiver: 'Ben',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Early morning at 6 AM. Need to leave by 4 AM 😴',
+    sender: 'Ben',
+    receiver: 'Laura',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Congratulations on your promotion! 🎊',
+    sender: 'Oliver',
+    receiver: 'Grace',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Thank you so much! Really excited about this!',
+    sender: 'Grace',
+    receiver: 'Oliver',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Have you tried that new restaurant downtown?',
+    sender: 'Ethan',
+    receiver: 'Sophia',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Yes! The pasta was absolutely delicious! 🍝',
+    sender: 'Sophia',
+    receiver: 'Ethan',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Are you coming to the party on Saturday?',
+    sender: 'Daniel',
+    receiver: 'Olivia',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Definitely! Should I bring anything?',
+    sender: 'Olivia',
+    receiver: 'Daniel',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Can I borrow your charger? Mine stopped working',
+    sender: 'Lucas',
+    receiver: 'Mia',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Sure, come pick it up anytime!',
+    sender: 'Mia',
+    receiver: 'Lucas',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'The weather is perfect for a beach day! ☀️',
+    sender: 'Isabella',
+    receiver: 'Noah',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Let\'s go! I\'ll pack the snacks and drinks',
+    sender: 'Noah',
+    receiver: 'Isabella',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Did you submit the assignment on time?',
+    sender: 'William',
+    receiver: 'Ava',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Yes, barely made it before the deadline! 😅',
+    sender: 'Ava',
+    receiver: 'William',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Thanks for helping me move yesterday!',
+    sender: 'Liam',
+    receiver: 'Charlotte',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Anytime! That\'s what friends are for! 💪',
+    sender: 'Charlotte',
+    receiver: 'Liam',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Have you seen my keys? I can\'t find them anywhere',
+    sender: 'Henry',
+    receiver: 'Amelia',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Check the kitchen counter, I think I saw them there',
+    sender: 'Amelia',
+    receiver: 'Henry',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'The new season of our favorite show is out! 📺',
+    sender: 'Mason',
+    receiver: 'Harper',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'No spoilers please! I\'ll watch it tonight!',
+    sender: 'Harper',
+    receiver: 'Mason',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Are you free for a video call later?',
+    sender: 'Ella',
+    receiver: 'Logan',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Sure! How about 7 PM?',
+    sender: 'Logan',
+    receiver: 'Ella',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'I finally got the job offer! 🎉',
+    sender: 'Aiden',
+    receiver: 'Scarlett',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'That\'s fantastic news! So happy for you!',
+    sender: 'Scarlett',
+    receiver: 'Aiden',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'What should I get mom for her birthday?',
+    sender: 'Sebastian',
+    receiver: 'Victoria',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'She mentioned wanting a new book. Let\'s go shopping together',
+    sender: 'Victoria',
+    receiver: 'Sebastian',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'My internet is down again 😤',
+    sender: 'Jackson',
+    receiver: 'Zoe',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Try unplugging the router and plugging it back in',
+    sender: 'Zoe',
+    receiver: 'Jackson',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Want to join me for yoga class tomorrow?',
+    sender: 'Lily',
+    receiver: 'Carter',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+  {
+    message: 'Count me in! What time does it start?',
+    sender: 'Carter',
+    receiver: 'Lily',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  },
+];
+
+Chat.insertMany(allChats)
+
+//   .then(() => {
+//     console.log('Sample chats inserted successfully');
+//     mongoose.connection.close();
+//   })
+//   .catch((err) => {
+//     console.log('Error inserting chats:', err);
+//   });
